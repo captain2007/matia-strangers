@@ -62,7 +62,7 @@ export function BrandLogo({
       </svg>
       {showWordmark && (
         <span className={`${textClass} text-ink`}>
-          Matia <span className="font-normal text-ink-muted">Strangers</span>
+          <span className="inline-flex flex-col leading-none"><span>matia</span><span className="mt-0.5 text-[10px] font-normal tracking-wide text-ink-subtle">read in reverse</span></span> <span className="font-normal text-ink-muted">Strangers</span>
         </span>
       )}
     </span>
