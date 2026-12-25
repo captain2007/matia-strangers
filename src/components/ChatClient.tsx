@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { BrandLogo } from "@/components/BrandLogo";
+import { OnlineCounter } from "@/components/OnlineCounter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ReportModal } from "@/components/ReportModal";
 import { createClient } from "@/lib/supabase/client";
@@ -768,7 +769,7 @@ export function ChatClient() {
             aria-label="Back to home"
           >
             <BrandLogo size="lg" showWordmark />
-          </Link>
+          </Link><div className="shrink-0"><OnlineCounter compact /></div>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink-muted">
             <span className={`h-2 w-2 rounded-full ${statusPill.dot}`} />
