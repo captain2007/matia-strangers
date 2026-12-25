@@ -729,6 +729,13 @@ export function ChatClient() {
       }
 
       appendMessage(data.message);
+      if (roomChannelRef.current) {
+  void roomChannelRef.current.send({
+    type: "broadcast",
+    event: "message",
+    payload: data.message,
+  });
+}
       setDraft("");
       setSending(false);
       textareaRef.current?.focus();
