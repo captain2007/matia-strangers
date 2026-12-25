@@ -732,7 +732,7 @@ export function ChatClient() {
 }
       setDraft("");
       setSending(false);
-      textareaRef.current?.focus();
+      requestAnimationFrame(()=>textareaRef.current?.focus());
     } catch {
       setComposerError("Network error. Message was not sent.");
       setSending(false);
@@ -1049,7 +1049,7 @@ export function ChatClient() {
                 rows={1}
                 value={draft}
                 maxLength={MAX_MESSAGE_LENGTH}
-                disabled={chatState !== "connected" || sending}
+                disabled={chatState !== "connected"}
                 onChange={(e) => {
                   setDraft(e.target.value);
                   if (e.target.value.trim().length > 0) {
