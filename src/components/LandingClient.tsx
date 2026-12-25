@@ -106,7 +106,7 @@ export function LandingClient() {
       {/* Minimal Header */}
       <header className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
         <Link href="/" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg">
-          <span className="inline-flex flex-col items-start leading-tight"><BrandLogo size="lg" /><span className="mt-0.5 pl-12 text-[11px] font-medium tracking-wide text-ink-subtle">read matia in reverse</span></span>
+          <BrandLogo size="lg" />
         </Link>
         <div className="flex items-center gap-3">
           <ThemeToggle />
@@ -120,7 +120,7 @@ export function LandingClient() {
             <OnlineCounter />
           </div>
 
-          <h1 className="text-balance text-4xl font-semibold tracking-tight text-ink sm:text-6xl sm:leading-[1.06]">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-ink-subtle">read matia in reverse</p><h1 className="text-balance text-3xl font-semibold tracking-tight text-ink sm:text-6xl sm:leading-[1.06]">
             Meet someone new,{" "}
             <span className="text-accent">completely anonymous.</span>
           </h1>
