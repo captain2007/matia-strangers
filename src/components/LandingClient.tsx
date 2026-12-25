@@ -109,9 +109,6 @@ export function LandingClient() {
           <BrandLogo size="md" />
         </Link>
         <div className="flex items-center gap-3">
-          <div className="hidden sm:block">
-            <OnlineCounter compact />
-          </div>
           <ThemeToggle />
         </div>
       </header>
@@ -194,3 +191,4 @@ export function LandingClient() {
     </div>
   );
 }
+
