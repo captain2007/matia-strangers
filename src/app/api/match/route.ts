@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   }
 
   // Server-enforced rematch/skip rate limit: 12 per minute
-  const rateCheck = await enforceRateLimit(user.id, "match_join", 12, 60);
+  const rateCheck = await enforceRateLimit(user.id, "match_join", 40, 60);
   if (!rateCheck.allowed) {
     return NextResponse.json(
       { error: rateCheck.reason ?? "Too many match requests." },
