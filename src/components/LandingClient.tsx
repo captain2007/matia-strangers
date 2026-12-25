@@ -106,7 +106,7 @@ export function LandingClient() {
       {/* Minimal Header */}
       <header className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
         <Link href="/" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg">
-          <BrandLogo size="md" />
+          <BrandLogo size="lg" />
         </Link>
         <div className="flex items-center gap-3">
           <ThemeToggle />

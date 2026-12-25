@@ -773,7 +773,7 @@ export function ChatClient() {
             className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             aria-label="Back to home"
           >
-            <BrandLogo size="sm" showWordmark={false} />
+            <BrandLogo size="lg" showWordmark />
           </Link>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink-muted">
@@ -1049,7 +1049,7 @@ export function ChatClient() {
           )}
 
           <div className="flex items-end gap-2">
-            <div className="relative flex-1">
+            <button type="button" onClick={()=>void handleSkipOrNext()} disabled={chatState!=="connected"&&chatState!=="partner_left"} aria-label="Skip or next stranger" className="inline-flex h-10 shrink-0 items-center justify-center rounded-2xl border border-line bg-canvas px-3 text-xs font-semibold text-ink hover:bg-surface-elevated disabled:opacity-40">{chatState==="partner_left"?"New":"Esc"}</button><div className="relative flex-1">
               <textarea
                 ref={textareaRef}
                 rows={1}
