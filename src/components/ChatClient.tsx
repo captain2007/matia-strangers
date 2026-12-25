@@ -116,6 +116,8 @@ export function ChatClient() {
 
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [reportOpen, setReportOpen] = React.useState(false);
+  const [emojiOpen, setEmojiOpen] = React.useState(false);
+  const EMOJIS=["😀","😂","🥹","😍","😎","🤔","😭","🙏","👍","👎","🔥","❤️","✨","🎉","👋","💯","😅","🤯","😴","🫡","🤝","👀","🎶","☕"];
   const [reportSubmitting, setReportSubmitting] = React.useState(false);
   const [reportError, setReportError] = React.useState<string | null>(null);
 
@@ -613,15 +615,7 @@ export function ChatClient() {
         setMenuOpen(false);
         return;
       }
-      const now = Date.now();
-      if (now - lastEscTimeRef.current < 650) {
-        lastEscTimeRef.current = 0;
-        if (chatStateRef.current === "connected" || chatStateRef.current === "partner_left") {
-          void handleSkipOrNext();
-        }
-      } else {
-        lastEscTimeRef.current = now;
-      }
+      if(chatStateRef.current==="connected"||chatStateRef.current==="partner_left"){void handleSkipOrNext();}
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -1019,7 +1013,7 @@ export function ChatClient() {
                         : "Conversation ended"}
                     </p>
                     <p className="mt-1 text-xs text-ink-muted">
-                      Ready to meet someone else? Press Esc twice or click below.
+                      Ready to meet someone else? Press Esc or click below.
                     </p>
                     <button
                       type="button"
@@ -1083,9 +1077,9 @@ export function ChatClient() {
               )}
             </div>
 
-            <button
+            <div className="relative shrink-0"><button type="button" onClick={()=>setEmojiOpen(o=>!o)} disabled={chatState!=="connected"} aria-label="Insert emoji" className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-line bg-canvas text-base hover:bg-surface-elevated disabled:opacity-40">😊</button>{emojiOpen&&chatState==="connected"&&(<div className="absolute bottom-12 right-0 z-30 grid w-60 grid-cols-6 gap-1 rounded-2xl border border-line bg-surface p-2 shadow-lg">{EMOJIS.map(em=>(<button key={em} type="button" onClick={()=>{setDraft(d=>d+em);setEmojiOpen(false);textareaRef.current?.focus();}} className="flex h-8 w-8 items-center justify-center rounded-lg text-lg hover:bg-surface-elevated">{em}</button>))}</div>)}</div><button
               type="button"
-              onClick={() => void handleSendMessage()}
+              onClick={() => { setEmojiOpen(false); void handleSendMessage(); }}
               disabled={chatState !== "connected" || !draft.trim() || sending}
               aria-label="Send message"
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-ink transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-40"
@@ -1095,7 +1089,7 @@ export function ChatClient() {
           </div>
 
           <div className="mt-1.5 flex items-center justify-between px-1 text-[10px] text-ink-subtle">
-            <span>Plain text only · Double-Esc to skip</span>
+            <span>Plain text only · Press Esc to skip</span>
             <span>{chatState === "connected" ? "End-to-room private channel" : ""}</span>
           </div>
         </div>
