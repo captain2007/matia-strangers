@@ -235,7 +235,7 @@ export function ChatClient() {
         {
           id: `sys-connected-${payload.room_id}`,
           kind: "system",
-          text: "Connected! Say hello to start the conversation.",
+          text: `You found someone from ${(["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune","Pluto"].includes(payload.partner_alias)?payload.partner_alias:["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune","Pluto"][payload.room_id.charCodeAt(0)%9])}!`,
           created_at: new Date().toISOString(),
         },
       ];
